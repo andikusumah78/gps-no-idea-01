@@ -11,10 +11,16 @@ import os
 
 LINE = "In 100 metres, turn left. The road ends in 90 metres. I will act surprised."
 
+OUTPUT_PATH = "/output/entry.txt"
+
 
 def main() -> None:
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8", newline="") as f:
+    # The gate rejects anything outside 1-200 characters or whitespace-only,
+    # so refuse loudly instead of silently writing an entry that scores 0.
+    if not LINE.strip() or not 1 <= len(LINE) <= 200:
+        raise ValueError(f"entry line is not valid for the gate: {LINE!r}")
+    os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
+    with open(OUTPUT_PATH, "w", encoding="utf-8", newline="") as f:
         f.write(LINE)
 
 
